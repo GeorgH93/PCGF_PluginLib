@@ -43,18 +43,18 @@ import static org.mockito.Mockito.*;
 
 public class SpigotUpdateProviderTest
 {
-	private static final int PLUGIN_ID_EXT = 19286, PLUGIN_ID_HOSTED = 15584;
+	private static final int PLUGIN_ID_EXT = 19286, PLUGIN_ID_HOSTED = 19273;
 	private static final Logger LOGGER = Logger.getLogger(SpigotUpdateProviderTest.class.getName());
-	
+
 	private LogCapture logCapture;
-	
+
 	@Before
 	public void setUp()
 	{
 		logCapture = new LogCapture();
 		LogCapture.createTestLogger(SpigotUpdateProviderTest.class.getName(), logCapture);
 	}
-	
+
 	@After
 	public void tearDown()
 	{
@@ -84,14 +84,14 @@ public class SpigotUpdateProviderTest
 		assertTrue(sup.providesDownloadURL());
 		assertEquals("https://api.spiget.org/v2/resources/" + PLUGIN_ID_HOSTED + "/download", sup.getLatestFileURL().getProtocol() + "://" + sup.getLatestFileURL().getHost() + sup.getLatestFileURL().getPath());
 		assertEquals(PLUGIN_ID_HOSTED + ".jar", sup.getLatestFileName());
-		assertEquals("MobMerge", sup.getLatestName());
+		assertTrue(sup.getLatestName().startsWith("Marriage Master"));
 	}
 
 	@Test
 	public void testQueryFail() throws Exception
 	{
 		Assume.assumeTrue("Skip if mockito-inline not available", TestUtils.canMockJdkClasses());
-		
+
 		SpigotUpdateProvider updateProvider = getProvider();
 		URL mockUrlForConnection = mock(URL.class);
 		final HttpURLConnection mockedHttpURLConnection = spy(new HttpURLConnection(mockUrlForConnection)

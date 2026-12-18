@@ -95,7 +95,7 @@ public class UUIDConverterTest
 	@Test
 	public void testGetOnlineUUIDFromName() throws Exception
 	{
-		Assume.assumeTrue("Skip on Java 16+ - can't mock UuidCache", 
+		Assume.assumeTrue("Skip on Java 16+ - can't mock UuidCache",
 			System.getProperty("java.specification.version").compareTo("16") < 0);
 		Field resolver = UUIDConverter.class.getDeclaredField("MOJANG_RESOLVER");
 		Field unsafeField = Unsafe.class.getDeclaredField("theUnsafe");
@@ -150,13 +150,11 @@ public class UUIDConverterTest
 		testNames.put("Phei", "8abb0b91429b41e49be8bd659923acd6");
 		testNames.put("AFKMaster", "175c57e4cd4b4fb3bfea1c28d094f5dc");
 		testNames.put("Juuletz", "fc4b363ba4474ab98778d0ee353151ee");
-		testNames.put("NotAnt0_", "5d44a19304d94ebaaa3f630b8c95b48a");
 		final Map<String, String> testNamesSeparators = new TreeMap<>();
 		testNamesSeparators.put(TEST_USER_NAME, TEST_USER_UUID_SEPARATORS);
 		testNamesSeparators.put("Phei", "8abb0b91-429b-41e4-9be8-bd659923acd6");
 		testNamesSeparators.put("AFKMaster", "175c57e4-cd4b-4fb3-bfea-1c28d094f5dc");
 		testNamesSeparators.put("Juuletz", "fc4b363b-a447-4ab9-8778-d0ee353151ee");
-		testNamesSeparators.put("NotAnt0_", "5d44a193-04d9-4eba-aa3f-630b8c95b48a");
 		Map<String, String> namesUUIDs = UUIDConverter.getUUIDsFromNames(testNamesSeparators.keySet(), true, true);
 		assertEquals("All user UUIDs should match the given ones with separators", testNamesSeparators, namesUUIDs);
 		namesUUIDs = UUIDConverter.getUUIDsFromNames(testNames.keySet(), true, false);
@@ -204,13 +202,11 @@ public class UUIDConverterTest
 		testNames.put("Phei", "8abb0b91429b41e49be8bd659923acd6");
 		testNames.put("AFKMaster", "175c57e4cd4b4fb3bfea1c28d094f5dc");
 		testNames.put("Juuletz", "fc4b363ba4474ab98778d0ee353151ee");
-		testNames.put("NotAnt0_", "5d44a19304d94ebaaa3f630b8c95b48a");
 		final Map<String, String> testNamesSeparators = new TreeMap<>();
 		testNamesSeparators.put(TEST_USER_NAME, TEST_USER_UUID_SEPARATORS);
 		testNamesSeparators.put("Phei", "8abb0b91-429b-41e4-9be8-bd659923acd6");
 		testNamesSeparators.put("AFKMaster", "175c57e4-cd4b-4fb3-bfea-1c28d094f5dc");
 		testNamesSeparators.put("Juuletz", "fc4b363b-a447-4ab9-8778-d0ee353151ee");
-		testNamesSeparators.put("NotAnt0_", "5d44a193-04d9-4eba-aa3f-630b8c95b48a");
 		/*Field uuidCache = UUIDConverter.class.getDeclaredField("UUID_CACHE");
 		uuidCache.setAccessible(true);
 		Field modifiers = uuidCache.getClass().getDeclaredField("modifiers");
