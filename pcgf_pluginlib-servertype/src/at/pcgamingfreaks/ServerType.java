@@ -119,6 +119,12 @@ public final class ServerType
 					final Method methodGetPaperConfig = Reflection.getMethodSilent(spigotServerClass, "getPaperConfig");
 					if(methodGetPaperConfig != null) paperComp = true;
 				}
+				// Paper removed Server.Spigot#getPaperConfig in 26.4, so also check for its configuration class
+				if(Reflection.getClassSilent("io.papermc.paper.configuration.GlobalConfiguration") != null)
+				{
+					spigotComp = true;
+					paperComp = true;
+				}
 			}
 			// Check if folia is supported
 			try
